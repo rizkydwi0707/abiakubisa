@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ABI (Aku Bisa) – Calistung Interaktif</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-abi.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+  <!-- Latar Alam Ceria: Langit, Awan, Matahari, dan Perbukitan -->
+  <div class="scene-bg" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="bg-cloud bg-cloud-1"></div>
+    <div class="bg-cloud bg-cloud-2"></div>
+    <div class="bg-cloud bg-cloud-3"></div>
+    <div class="hills">
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+    </div>
+  </div>
+
+  <!-- Bilah Navigasi Atas Global -->
+  <header class="top-bar" id="top-bar">
+    <div class="top-bar-left">
+      <button type="button" class="icon-btn btn-back hidden" id="btn-global-back" aria-label="Kembali" title="Kembali">
+        <span aria-hidden="true">⬅️</span>
+      </button>
+      <button type="button" class="icon-btn btn-home hidden" id="btn-global-home" aria-label="Beranda" title="Beranda">
+        <span aria-hidden="true">🏠</span>
+      </button>
+    </div>
+
+    <div class="top-bar-center">
+      <div class="star-pill" id="global-star-pill" title="Total Bintang Kamu">
+        <span class="star-icon">⭐</span>
+        <span id="global-star-count">0</span>
+      </div>
+    </div>
+
+    <div class="top-bar-right">
+      <button type="button" class="icon-btn btn-sound" id="btn-global-sound" aria-label="Suara Aktif" title="Pengaturan Suara">
+        <span id="sound-icon" aria-hidden="true">🔊</span>
+      </button>
+      <button type="button" class="icon-btn btn-info" id="btn-global-info" aria-label="Info Aplikasi" title="Info & Panduan">
+        <span aria-hidden="true">ℹ️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama SPA -->
+  <main class="app-container">
+
+    <!-- 1. BERANDA UTAMA -->
+    <section class="view active" id="view-home" aria-labelledby="app-title">
+      <div class="home-hero">
+        <div class="logo-card logo-card-brand">
+          <span class="logo-tag">Calistung Interaktif</span>
+          <h1 id="app-title" class="sr-only">Rumah Belajar ABI – Aku Bisa</h1>
+          <div class="brand-logo-wrap">
+            <img src="assets/logo-abi.jpg" alt="Logo Rumah Belajar ABI Aku Bisa - Belajar Senang, Pasti Bisa" class="brand-logo-img">
+          </div>
+          <p class="app-subtitle">Aku Bisa Membaca, Menulis &amp; Berhitung!</p>
+        </div>
+
+        <div class="home-actions">
+          <button type="button" class="btn-primary btn-play" id="btn-start-play">
+            <span class="btn-icon" aria-hidden="true">▶️</span>
+            <span>Mulai Belajar!</span>
+          </button>
+        </div>
+
+        <div class="home-badges">
+          <span class="mini-pill">📖 Membaca</span>
+          <span class="mini-pill">✏️ Menulis</span>
+          <span class="mini-pill">🔢 Berhitung</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU PILIHAN MODUL -->
+    <section class="view" id="view-modules" aria-labelledby="modules-heading">
+      <div class="section-header">
+        <h2 id="modules-heading" class="section-title">Mau Belajar Apa Hari Ini?</h2>
+        <button type="button" class="btn-speak-small" id="btn-speak-modules" aria-label="Ulangi suara instruksi">
+          🔊 Dengarkan
+        </button>
+      </div>
+
+      <div class="module-grid">
+        <button type="button" class="module-card card-reading" data-module="reading">
+          <div class="module-emoji" aria-hidden="true">📖</div>
+          <div class="module-info">
+            <h3>Membaca</h3>
+            <p>Huruf A–Z, Suku Kata &amp; Susun Kata</p>
+          </div>
+          <div class="module-stars">⭐ <span id="stars-reading">0</span></div>
+        </button>
+
+        <button type="button" class="module-card card-writing" data-module="writing">
+          <div class="module-emoji" aria-hidden="true">✏️</div>
+          <div class="module-info">
+            <h3>Menulis</h3>
+            <p>Tebalkan Huruf &amp; Angka di Kanvas</p>
+          </div>
+          <div class="module-stars">⭐ <span id="stars-writing">0</span></div>
+        </button>
+
+        <button type="button" class="module-card card-math" data-module="math">
+          <div class="module-emoji" aria-hidden="true">🔢</div>
+          <div class="module-info">
+            <h3>Berhitung</h3>
+            <p>Hitung Benda, Tebak Angka &amp; Tambah</p>
+          </div>
+          <div class="module-stars">⭐ <span id="stars-math">0</span></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN MODUL MEMBACA -->
+    <section class="view" id="view-reading" aria-labelledby="reading-heading">
+      <div class="module-topbar">
+        <h2 id="reading-heading" class="module-heading">📖 Belajar Membaca</h2>
+        <div class="submode-tabs" role="tablist" aria-label="Pilihan latihan membaca">
+          <button type="button" class="tab-btn active" data-reading-mode="letters" role="tab" aria-selected="true">☁️ Huruf A–Z</button>
+          <button type="button" class="tab-btn" data-reading-mode="syllables" role="tab" aria-selected="false">🧑‍🏫 Suku Kata</button>
+          <button type="button" class="tab-btn" data-reading-mode="scramble" role="tab" aria-selected="false">🧩 Susun Kata</button>
+        </div>
+      </div>
+
+      <!-- Sub-mode 3A: Pengenalan Huruf Kartu Awan -->
+      <div class="subview active" id="reading-letters">
+        <div class="progress-row">
+          <span class="progress-badge" id="letter-progress">1 / 26</span>
+          <button type="button" class="btn-speak-small" id="btn-speak-letter">🔊 Baca Huruf</button>
+        </div>
+
+        <div class="stage-row">
+          <button type="button" class="nav-arrow-btn" id="btn-letter-prev" aria-label="Huruf sebelumnya">◀</button>
+
+          <div class="cloud-card" id="letter-cloud-card" role="button" tabindex="0" aria-label="Ketuk untuk mendengar suara huruf">
+            <div class="cloud-letters">
+              <span class="letter-upper" id="letter-upper">A</span>
+              <span class="letter-lower" id="letter-lower">a</span>
+            </div>
+            <div class="cloud-word-row">
+              <span class="cloud-emoji" id="letter-emoji">🍎</span>
+              <span class="cloud-word" id="letter-word">Apel</span>
+            </div>
+            <span class="tap-hint">🔊 Ketuk awan untuk mendengar</span>
+          </div>
+
+          <button type="button" class="nav-arrow-btn" id="btn-letter-next" aria-label="Huruf berikutnya">▶</button>
+        </div>
+
+        <div class="alpha-strip" id="letter-alpha-strip" aria-label="Daftar huruf A sampai Z"></div>
+      </div>
+
+      <!-- Sub-mode 3B: Suku Kata & Kata di Papan Tulis Cokelat -->
+      <div class="subview" id="reading-syllables">
+        <div class="progress-row">
+          <span class="progress-badge" id="syllable-progress">1 / 10</span>
+          <button type="button" class="btn-speak-small" id="btn-speak-syllable">🔊 Baca Kata</button>
+        </div>
+
+        <div class="stage-row">
+          <button type="button" class="nav-arrow-btn" id="btn-syllable-prev" aria-label="Kata sebelumnya">◀</button>
+
+          <div class="chalkboard">
+            <div class="chalkboard-top">
+              <span class="chalk-label">Papan Baca ABI</span>
+              <span class="chalk-emoji" id="syllable-emoji">📖</span>
+            </div>
+
+            <div class="syllable-chips" id="syllable-chips" aria-label="Ketuk suku kata untuk mengeja"></div>
+
+            <div class="chalk-equals">=</div>
+
+            <button type="button" class="chalk-word-btn" id="chalk-full-word">BACA</button>
+            <p class="chalk-hint" id="syllable-hint">Ketuk suku kata atau kata di atas!</p>
+          </div>
+
+          <button type="button" class="nav-arrow-btn" id="btn-syllable-next" aria-label="Kata berikutnya">▶</button>
+        </div>
+
+        <div class="quick-syllables" id="quick-syllables">
+          <span class="quick-label">Latihan Suku Kata Cepat:</span>
+          <div class="quick-chips" id="quick-syllable-buttons"></div>
+        </div>
+      </div>
+
+      <!-- Sub-mode 3C: Mini-game Susun Huruf Acak -->
+      <div class="subview" id="reading-scramble">
+        <div class="progress-row">
+          <span class="progress-badge" id="scramble-progress">1 / 8</span>
+          <button type="button" class="btn-speak-small" id="btn-speak-scramble">🔊 Petunjuk</button>
+        </div>
+
+        <div class="scramble-board">
+          <div class="scramble-prompt">
+            <div class="scramble-emoji" id="scramble-emoji">🐄</div>
+            <div class="scramble-clue" id="scramble-clue">Hewan ini menghasilkan susu</div>
+          </div>
+
+          <div class="scramble-slots" id="scramble-slots" aria-label="Kotak susunan huruf"></div>
+
+          <div class="feedback-banner" id="scramble-feedback" aria-live="polite"></div>
+
+          <div class="scramble-pool" id="scramble-pool" aria-label="Pilihan huruf acak"></div>
+
+          <div class="scramble-controls">
+            <button type="button" class="btn-secondary" id="btn-scramble-clear">🔄 Ulangi</button>
+            <button type="button" class="btn-primary hidden" id="btn-scramble-next">Lanjut ▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN MODUL MENULIS (TRACING KANVAS) -->
+    <section class="view" id="view-writing" aria-labelledby="writing-heading">
+      <div class="module-topbar">
+        <h2 id="writing-heading" class="module-heading">✏️ Belajar Menulis</h2>
+        <div class="submode-tabs" role="tablist" aria-label="Pilihan tracing">
+          <button type="button" class="tab-btn active" data-writing-mode="letters" role="tab" aria-selected="true">🔤 Huruf A–Z</button>
+          <button type="button" class="tab-btn" data-writing-mode="numbers" role="tab" aria-selected="false">🔢 Angka 0–9</button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-badge" id="writing-progress">1 / 26</span>
+        <button type="button" class="btn-speak-small" id="btn-speak-writing">🔊 Panduan</button>
+      </div>
+
+      <div class="writing-workspace">
+        <div class="writing-stage">
+          <button type="button" class="nav-arrow-btn" id="btn-writing-prev" aria-label="Karakter sebelumnya">◀</button>
+
+          <div class="canvas-card">
+            <div class="canvas-tools">
+              <div class="color-palette" id="writing-colors" aria-label="Pilih warna krayon">
+                <button type="button" class="color-dot active" data-color="#FF6B35" style="background:#FF6B35" aria-label="Oranye"></button>
+                <button type="button" class="color-dot" data-color="#1E88E5" style="background:#1E88E5" aria-label="Biru"></button>
+                <button type="button" class="color-dot" data-color="#43A047" style="background:#43A047" aria-label="Hijau"></button>
+                <button type="button" class="color-dot" data-color="#8E24AA" style="background:#8E24AA" aria-label="Ungu"></button>
+              </div>
+              <span class="stroke-guide-pill" id="writing-guide-label">Ikuti titik nomor 1</span>
+            </div>
+
+            <div class="canvas-wrapper" id="canvas-wrapper">
+              <canvas id="tracing-guide-canvas" aria-hidden="true"></canvas>
+              <canvas id="tracing-draw-canvas" aria-label="Kanvas menebalkan huruf dan angka"></canvas>
+            </div>
+
+            <div class="canvas-actions">
+              <button type="button" class="btn-secondary" id="btn-canvas-clear">🧽 Hapus</button>
+              <button type="button" class="btn-primary" id="btn-canvas-check">✅ Selesai!</button>
+            </div>
+          </div>
+
+          <button type="button" class="nav-arrow-btn" id="btn-writing-next" aria-label="Karakter berikutnya">▶</button>
+        </div>
+
+        <!-- Panel Ilustrasi Benda Setelah Selesai Menulis -->
+        <div class="writing-reward-card" id="writing-reward-card">
+          <div class="reward-illustration" id="writing-reward-emoji">🍎</div>
+          <div class="reward-text-box">
+            <strong id="writing-reward-title">A untuk Apel</strong>
+            <p id="writing-reward-desc">Tebalkan garis putus-putus pada kanvas lalu tekan Selesai!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="alpha-strip" id="writing-char-strip" aria-label="Pilih huruf atau angka"></div>
+    </section>
+
+    <!-- 5. HALAMAN MODUL BERHITUNG -->
+    <section class="view" id="view-math" aria-labelledby="math-heading">
+      <div class="module-topbar">
+        <h2 id="math-heading" class="module-heading">🔢 Belajar Berhitung</h2>
+        <div class="submode-tabs" role="tablist" aria-label="Pilihan latihan berhitung">
+          <button type="button" class="tab-btn active" data-math-mode="count" role="tab" aria-selected="true">🍭 Hitung Benda</button>
+          <button type="button" class="tab-btn" data-math-mode="quiz" role="tab" aria-selected="false">🎯 Tebak Angka</button>
+          <button type="button" class="tab-btn" data-math-mode="addition" role="tab" aria-selected="false">➕ Penjumlahan</button>
+        </div>
+      </div>
+
+      <!-- Sub-mode 5A: Pengenalan Angka & Hitung Benda -->
+      <div class="subview active" id="math-count">
+        <div class="progress-row">
+          <span class="progress-badge" id="count-progress">Angka 1</span>
+          <button type="button" class="btn-speak-small" id="btn-count-animate">🔊 Hitung Bersama!</button>
+        </div>
+
+        <div class="stage-row">
+          <button type="button" class="nav-arrow-btn" id="btn-count-prev" aria-label="Angka sebelumnya">◀</button>
+
+          <div class="math-card count-card">
+            <div class="count-number-badge" id="count-number-badge">
+              <span class="big-digit" id="count-digit">1</span>
+              <span class="digit-word" id="count-word">Satu</span>
+            </div>
+
+            <div class="count-items-grid" id="count-items-grid" aria-label="Benda untuk dihitung"></div>
+            <p class="math-hint">Ketuk benda satu per satu atau tekan Hitung Bersama!</p>
+          </div>
+
+          <button type="button" class="nav-arrow-btn" id="btn-count-next" aria-label="Angka berikutnya">▶</button>
+        </div>
+
+        <div class="alpha-strip" id="count-number-strip" aria-label="Pilih angka 1 sampai 10"></div>
+      </div>
+
+      <!-- Sub-mode 5B: Kuis Tebak Angka -->
+      <div class="subview" id="math-quiz">
+        <div class="progress-row">
+          <span class="progress-badge" id="quiz-progress">1 / 10</span>
+          <button type="button" class="btn-speak-small" id="btn-speak-quiz">🔊 Dengarkan Soal</button>
+        </div>
+
+        <div class="math-card quiz-card">
+          <p class="quiz-question" id="quiz-question">Ada berapa benda di bawah ini?</p>
+          <div class="quiz-objects" id="quiz-objects"></div>
+          <div class="feedback-banner" id="quiz-feedback" aria-live="polite"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <button type="button" class="btn-primary hidden" id="btn-quiz-next">Soal Berikutnya ▶</button>
+        </div>
+      </div>
+
+      <!-- Sub-mode 5C: Visualisasi Penjumlahan Sederhana -->
+      <div class="subview" id="math-addition">
+        <div class="progress-row">
+          <span class="progress-badge" id="add-progress">1 / 10</span>
+          <button type="button" class="btn-speak-small" id="btn-speak-add">🔊 Bacakan Soal</button>
+        </div>
+
+        <div class="math-card addition-card">
+          <div class="addition-visual" id="addition-visual">
+            <div class="add-group" id="add-group-a"></div>
+            <div class="add-operator">+</div>
+            <div class="add-group" id="add-group-b"></div>
+            <div class="add-operator">=</div>
+            <div class="add-result-box" id="add-result-box">?</div>
+          </div>
+
+          <div class="addition-equation" id="addition-equation">2 + 2 = ?</div>
+          <div class="feedback-banner" id="add-feedback" aria-live="polite"></div>
+          <div class="quiz-options" id="add-options"></div>
+          <button type="button" class="btn-primary hidden" id="btn-add-next">Soal Berikutnya ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HALAMAN APRESIASI / SELESAI -->
+    <section class="view" id="view-reward" aria-labelledby="reward-heading">
+      <div class="reward-celebration-card">
+        <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+        <div class="trophy-icon" aria-hidden="true">🏆</div>
+        <h2 id="reward-heading" class="reward-title">Hebat Sekali!</h2>
+        <p class="reward-subtitle" id="reward-subtitle">Kamu sudah menyelesaikan latihan dengan sangat baik!</p>
+
+        <div class="earned-stars-row" id="earned-stars-row" aria-label="Bintang yang diperoleh">
+          <span class="big-star">⭐</span>
+          <span class="big-star">⭐</span>
+          <span class="big-star">⭐</span>
+        </div>
+
+        <div class="reward-score-pill" id="reward-score-pill">+3 Bintang Baru!</div>
+
+        <div class="reward-actions">
+          <button type="button" class="btn-primary" id="btn-reward-replay">🔄 Main Lagi</button>
+          <button type="button" class="btn-secondary" id="btn-reward-modules">📚 Pilih Modul Lain</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Hak Cipta -->
+  <footer class="app-footer">
+    <span>Copyright by Dwi Mugiawati - 2301092</span>
+  </footer>
+
+  <!-- Modal Info untuk Orang Tua & Guru -->
+  <div class="modal-backdrop hidden" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="info-modal-title">ℹ️ Tentang ABI – Calistung</h2>
+        <button type="button" class="modal-close" id="btn-close-info" aria-label="Tutup">✖</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>ABI (Aku Bisa)</strong> adalah aplikasi belajar membaca, menulis, dan berhitung untuk anak usia dini (PAUD, TK, dan SD kelas awal) dengan panduan suara bahasa Indonesia.</p>
+        <ul>
+          <li><strong>Membaca:</strong> Kenal huruf A–Z, mengeja suku kata di papan tulis, dan menyusun kata dari gambar.</li>
+          <li><strong>Menulis:</strong> Kanvas sentuh &amp; mouse untuk menebalkan huruf dan angka sesuai panduan urutan garis.</li>
+          <li><strong>Berhitung:</strong> Menghitung benda animasi, kuis tebak angka, dan visualisasi penjumlahan.</li>
+        </ul>
+        <div class="voice-settings-box">
+          <label for="voice-select" class="voice-label">🎙️ Pilihan Suara Bahasa Indonesia:</label>
+          <div class="voice-select-row">
+            <select id="voice-select" class="voice-select"></select>
+            <button type="button" class="btn-speak-small" id="btn-test-voice">🔊 Tes Suara</button>
+          </div>
+          <p class="voice-status" id="voice-status"></p>
+        </div>
+        <p class="modal-note">Progres belajar dan preferensi suara disimpan otomatis di perangkat ini (LocalStorage).</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-danger-outline" id="btn-reset-progress">🗑️ Reset Bintang &amp; Progres</button>
+        <button type="button" class="btn-primary" id="btn-ok-info">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Efek Ledakan Bintang Mengambang -->
+  <div class="floating-stars-layer" id="floating-stars-layer" aria-hidden="true"></div>
+
+  <!-- Script Aplikasi (Urutan Dependensi) -->
+  <script src="js/data.js?v=4"></script>
+  <script src="js/storage.js?v=4"></script>
+  <script src="js/audio.js?v=4"></script>
+  <script src="js/reading.js?v=4"></script>
+  <script src="js/writing.js?v=4"></script>
+  <script src="js/math.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
